@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Mostrar números del 1 al 20 e informar sumas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eaf3ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 420px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      background-color: #e3f0ff;
+      padding: 10px;
+      border-radius: 5px;
+      color: #003366;
+    }
+
+    p {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .output {
+      background-color: #e8ffe8;
+      border: 1px dashed #00a000;
+      border-radius: 5px;
+      padding: 10px;
+      min-height: 150px;
+      text-align: left;
+      font-family: monospace;
+      white-space: pre-line;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🧮 Ejercicio 13: Mostrar números del 1 al 20 e informar sumas</h2>
+    <p>Usa un bucle for con acumuladores: sumaPares, sumaImpares y sumaTotal.</p>
+    <div class="output" id="resultado">Haz clic para ejecutar.</div>
+    <button onclick="mostrarSumas()">¡Mostrar Números y Sumas!</button>
+  </div>
+
+  <script>
+    function mostrarSumas() {
+      let salida = "";
+      let sumaPares = 0;
+      let sumaImpares = 0;
+      let sumaTotal = 0;
+
+      for (let i = 1; i <= 20; i++) {
+        salida += i + "\n";
+        sumaTotal += i;
+
+        if (i % 2 == 0) {
+          sumaPares += i;
+        } else {
+          sumaImpares += i;
+        }
+      }
+
+      salida += "\nLa suma de los números pares es: " + sumaPares;
+      salida += "\nLa suma de los números impares es: " + sumaImpares;
+      salida += "\nLa suma total es: " + sumaTotal;
+
+      document.getElementById("resultado").textContent = salida;
+    }
+  </script>
+</body>
+</html>
